@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aljabar 1 - Mathnology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="text-center mb-6 sm:mb-8">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-indigo-800 mb-4 px-4">🧮 Aljabar 1</h1>
+            <div class="flex justify-center mb-4">
+                <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                     alt="Mathnology Animation" 
+                     class="w-48 sm:w-64 lg:w-80 h-auto rounded-lg shadow-lg"
+                     onerror="this.style.display='none';">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <button onclick="showProblem(1)" class="problem-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 1: Eksponen
+            </button>
+            <button onclick="showProblem(2)" class="problem-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 2: Digit Perkalian
+            </button>
+            <button onclick="showProblem(3)" class="problem-btn bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 3: Deret Akar
+            </button>
+            <button onclick="showProblem(4)" class="problem-btn bg-red-500 hover:bg-red-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 4: Rasionalisasi
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8 lg:max-w-4xl lg:mx-auto">
+            <button onclick="showProblem(5)" class="problem-btn bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 5: Akar Kuadrat
+            </button>
+            <button onclick="showProblem(6)" class="problem-btn bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 6: Sistem Eksponen
+            </button>
+            <button onclick="showProblem(7)" class="problem-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-3 sm:py-4 px-3 sm:px-4 rounded-lg transition-colors text-sm sm:text-base">
+                Soal 7: Persamaan Eksponen
+            </button>
+        </div>
+
+        <div id="content" class="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8">
+            <div class="text-center text-gray-500">
+                <div class="text-4xl sm:text-5xl lg:text-6xl mb-4">📚</div>
+                <h2 class="text-xl sm:text-2xl font-semibold mb-2">Pilih Soal untuk Mulai</h2>
+                <p class="text-sm sm:text-base">Klik salah satu tombol di atas untuk melihat soal dan penyelesaiannya</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-6 mt-8 border-t border-gray-200">
+        <p class="text-gray-600 font-medium">2025 Mathnology</p>
+    </footer>
+
+    <script>
+        const problems = {
+            1: {
+                title: "Persamaan Eksponen",
+                theory: `
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">📖 Materi: Eksponen dan Faktorisasi</h3>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Sifat Eksponen:</strong> $a^m \\cdot a^n = a^{m+n}$</li>
+                            <li><strong>Faktorisasi:</strong> $8 = 2^3$ dan $4 = 2^2$</li>
+                            <li><strong>Penyederhanaan:</strong> Ubah semua ke basis yang sama</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Jika diketahui $a^b = 8^4(4^6-2^{11})$, maka nilai dari $a+b=\\ldots$</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(1, 'A')" class="answer-btn bg-gray-200 hover:bg-blue-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 25</button>
+                            <button onclick="checkAnswer(1, 'B')" class="answer-btn bg-gray-200 hover:bg-blue-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 20</button>
+                            <button onclick="checkAnswer(1, 'C')" class="answer-btn bg-gray-200 hover:bg-blue-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 10</button>
+                            <button onclick="checkAnswer(1, 'D')" class="answer-btn bg-gray-200 hover:bg-blue-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 5</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Ubah semua ke basis 2</p>
+                            <p>$8^4 = (2^3)^4 = 2^{12}$</p>
+                            <p>$4^6 = (2^2)^6 = 2^{12}$</p>
+                            <p><strong>Langkah 2:</strong> Hitung $4^6 - 2^{11}$</p>
+                            <p>$4^6 - 2^{11} = 2^{12} - 2^{11} = 2^{11}(2 - 1) = 2^{11}$</p>
+                            <p><strong>Langkah 3:</strong> Hitung $a^b$</p>
+                            <p>$a^b = 8^4(4^6 - 2^{11}) = 2^{12} \\cdot 2^{11} = 2^{23}$</p>
+                            <p><strong>Langkah 4:</strong> Tentukan $a$ dan $b$</p>
+                            <p>Karena $a^b = 2^{23}$, maka $a = 2$ dan $b = 23$</p>
+                            <p><strong>Hasil:</strong> $a + b = 2 + 23 = 25$</p>
+                            <p class="font-semibold text-green-700">Jawaban: A. 25</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'A'
+            },
+            2: {
+                title: "Jumlah Digit Perkalian Eksponen",
+                theory: `
+                    <h3 class="text-xl font-semibold text-green-700 mb-3">📖 Materi: Eksponen dan Pola Bilangan</h3>
+                    <div class="bg-green-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Perkalian Eksponen:</strong> $4^m \\times 5^n = (2^2)^m \\times 5^n = 2^{2m} \\times 5^n$</li>
+                            <li><strong>Pola:</strong> $2^a \\times 5^a = 10^a$</li>
+                            <li><strong>Digit Sum:</strong> Jumlah semua digit dalam suatu bilangan</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Jumlah digit (penjumlahan angka-angkanya) pada hasil perkalian $4^{1010}\\times 5^{2016}$ adalah …</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(2, 'A')" class="answer-btn bg-gray-200 hover:bg-green-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 7</button>
+                            <button onclick="checkAnswer(2, 'B')" class="answer-btn bg-gray-200 hover:bg-green-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 10</button>
+                            <button onclick="checkAnswer(2, 'C')" class="answer-btn bg-gray-200 hover:bg-green-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 2016</button>
+                            <button onclick="checkAnswer(2, 'D')" class="answer-btn bg-gray-200 hover:bg-green-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 2020</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Ubah $4^{1010}$ ke basis 2</p>
+                            <p>$4^{1010} = (2^2)^{1010} = 2^{2020}$</p>
+                            <p><strong>Langkah 2:</strong> Hitung perkalian</p>
+                            <p>$4^{1010} \\times 5^{2016} = 2^{2020} \\times 5^{2016}$</p>
+                            <p><strong>Langkah 3:</strong> Gunakan sifat $2^a \\times 5^a = 10^a$</p>
+                            <p>$2^{2020} \\times 5^{2016} = 2^{2016} \\times 2^4 \\times 5^{2016}$</p>
+                            <p>$= (2 \\times 5)^{2016} \\times 2^4 = 10^{2016} \\times 16$</p>
+                            <p><strong>Langkah 4:</strong> Bentuk bilangan</p>
+                            <p>$10^{2016} \\times 16 = 16\\underbrace{00...0}_{2016\\ \\text{nol}}$</p>
+                            <p><strong>Langkah 5:</strong> Hitung jumlah digit</p>
+                            <p>Digit: 1, 6, dan 2016 buah angka 0</p>
+                            <p>Jumlah digit = $1 + 6 + 0 + 0 + \\cdots + 0 = 7$</p>
+                            <p class="font-semibold text-green-700">Jawaban: A. 7</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'A'
+            },
+            3: {
+                title: "Deret Akar Kuadrat",
+                theory: `
+                    <h3 class="text-xl font-semibold text-purple-700 mb-3">📖 Materi: Rasionalisasi dan Deret</h3>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Rasionalisasi:</strong> $\\frac{1}{\\sqrt{a}+\\sqrt{b}} = \\frac{\\sqrt{a}-\\sqrt{b}}{a-b}$</li>
+                            <li><strong>Deret Teleskopik:</strong> Suku-suku berurutan saling menghilangkan</li>
+                            <li><strong>Pola:</strong> $\\frac{1}{\\sqrt{n+1}+\\sqrt{n}} = \\sqrt{n+1}-\\sqrt{n}$</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Hasil dari $\\dfrac{1}{\\sqrt2+1}+\\dfrac{1}{\\sqrt3+\\sqrt2}+\\dfrac{1}{\\sqrt4+\\sqrt3}+\\cdots+\\dfrac{1}{\\sqrt{2020}+\\sqrt{2019}}$ adalah …</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(3, 'A')" class="answer-btn bg-gray-200 hover:bg-purple-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. $-1+\\sqrt{2020}$</button>
+                            <button onclick="checkAnswer(3, 'B')" class="answer-btn bg-gray-200 hover:bg-purple-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. $-1+\\sqrt{2019}$</button>
+                            <button onclick="checkAnswer(3, 'C')" class="answer-btn bg-gray-200 hover:bg-purple-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. $1+\\sqrt{2020}$</button>
+                            <button onclick="checkAnswer(3, 'D')" class="answer-btn bg-gray-200 hover:bg-purple-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. $1+\\sqrt{2019}$</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Rasionalkan setiap suku</p>
+                            <p>$\\frac{1}{\\sqrt{n+1}+\\sqrt{n}} = \\frac{\\sqrt{n+1}-\\sqrt{n}}{(\\sqrt{n+1}+\\sqrt{n})(\\sqrt{n+1}-\\sqrt{n})}$</p>
+                            <p>$= \\frac{\\sqrt{n+1}-\\sqrt{n}}{(n+1)-n} = \\sqrt{n+1}-\\sqrt{n}$</p>
+                            <p><strong>Langkah 2:</strong> Terapkan pada setiap suku</p>
+                            <p>$\\frac{1}{\\sqrt{2}+1} = \\sqrt{2}-1$</p>
+                            <p>$\\frac{1}{\\sqrt{3}+\\sqrt{2}} = \\sqrt{3}-\\sqrt{2}$</p>
+                            <p>$\\frac{1}{\\sqrt{4}+\\sqrt{3}} = \\sqrt{4}-\\sqrt{3} = 2-\\sqrt{3}$</p>
+                            <p>$\\vdots$</p>
+                            <p>$\\frac{1}{\\sqrt{2020}+\\sqrt{2019}} = \\sqrt{2020}-\\sqrt{2019}$</p>
+                            <p><strong>Langkah 3:</strong> Jumlahkan (deret teleskopik)</p>
+                            <p>$(\\sqrt{2}-1) + (\\sqrt{3}-\\sqrt{2}) + (2-\\sqrt{3}) + \\cdots + (\\sqrt{2020}-\\sqrt{2019})$</p>
+                            <p>$= -1 + \\sqrt{2020}$</p>
+                            <p class="font-semibold text-green-700">Jawaban: A. $-1+\\sqrt{2020}$</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'A'
+            },
+            4: {
+                title: "Rasionalisasi dan Operasi Aljabar",
+                theory: `
+                    <h3 class="text-xl font-semibold text-red-700 mb-3">📖 Materi: Rasionalisasi</h3>
+                    <div class="bg-red-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Rasionalisasi:</strong> $\\frac{1}{\\sqrt{a}-\\sqrt{b}} = \\frac{\\sqrt{a}+\\sqrt{b}}{a-b}$</li>
+                            <li><strong>Konjugat:</strong> $(\\sqrt{a}-\\sqrt{b})(\\sqrt{a}+\\sqrt{b}) = a-b$</li>
+                            <li><strong>Operasi Aljabar:</strong> $p^2 + pq + q^2$</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Jika $p=\\dfrac{1}{\\sqrt{14}-\\sqrt{13}}$ dan $q=\\dfrac{1}{\\sqrt{14}+\\sqrt{13}}$, maka $p^{2}+pq+q^{2}=\\ldots$</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(4, 'A')" class="answer-btn bg-gray-200 hover:bg-red-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 47</button>
+                            <button onclick="checkAnswer(4, 'B')" class="answer-btn bg-gray-200 hover:bg-red-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 49</button>
+                            <button onclick="checkAnswer(4, 'C')" class="answer-btn bg-gray-200 hover:bg-red-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 55</button>
+                            <button onclick="checkAnswer(4, 'D')" class="answer-btn bg-gray-200 hover:bg-red-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 59</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Rasionalkan $p$</p>
+                            <p>$p = \\frac{1}{\\sqrt{14}-\\sqrt{13}} = \\frac{\\sqrt{14}+\\sqrt{13}}{(\\sqrt{14}-\\sqrt{13})(\\sqrt{14}+\\sqrt{13})} = \\frac{\\sqrt{14}+\\sqrt{13}}{14-13} = \\sqrt{14}+\\sqrt{13}$</p>
+                            <p><strong>Langkah 2:</strong> Rasionalkan $q$</p>
+                            <p>$q = \\frac{1}{\\sqrt{14}+\\sqrt{13}} = \\frac{\\sqrt{14}-\\sqrt{13}}{(\\sqrt{14}+\\sqrt{13})(\\sqrt{14}-\\sqrt{13})} = \\frac{\\sqrt{14}-\\sqrt{13}}{14-13} = \\sqrt{14}-\\sqrt{13}$</p>
+                            <p><strong>Langkah 3:</strong> Hitung $p+q$ dan $pq$</p>
+                            <p>$p + q = (\\sqrt{14}+\\sqrt{13}) + (\\sqrt{14}-\\sqrt{13}) = 2\\sqrt{14}$</p>
+                            <p>$pq = (\\sqrt{14}+\\sqrt{13})(\\sqrt{14}-\\sqrt{13}) = 14 - 13 = 1$</p>
+                            <p><strong>Langkah 4:</strong> Gunakan identitas</p>
+                            <p>$p^2 + pq + q^2 = (p+q)^2 - pq = (2\\sqrt{14})^2 - 1 = 4 \\times 14 - 1 = 56 - 1 = 55$</p>
+                            <p class="font-semibold text-green-700">Jawaban: C. 55</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'C'
+            },
+            5: {
+                title: "Akar Kuadrat dengan Bentuk Khusus",
+                theory: `
+                    <h3 class="text-xl font-semibold text-yellow-700 mb-3">📖 Materi: Akar Kuadrat</h3>
+                    <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Bentuk:</strong> $\\sqrt{A + 2\\sqrt{B}} = \\sqrt{a} + \\sqrt{b}$</li>
+                            <li><strong>Syarat:</strong> $A = a + b$ dan $B = ab$</li>
+                            <li><strong>Metode:</strong> Cari dua bilangan yang jumlahnya $A$ dan hasil kalinya $B$</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Diberikan $a$ dan $b$ bilangan asli dengan $a>b$. Jika $\\sqrt{95+2\\sqrt{2016}}=\\sqrt{a}+\\sqrt{b}$, maka nilai $a-b=\\ldots$</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(5, 'A')" class="answer-btn bg-gray-200 hover:bg-yellow-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 29</button>
+                            <button onclick="checkAnswer(5, 'B')" class="answer-btn bg-gray-200 hover:bg-yellow-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 31</button>
+                            <button onclick="checkAnswer(5, 'C')" class="answer-btn bg-gray-200 hover:bg-yellow-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 35</button>
+                            <button onclick="checkAnswer(5, 'D')" class="answer-btn bg-gray-200 hover:bg-yellow-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 37</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Identifikasi bentuk $\\sqrt{A + 2\\sqrt{B}}$</p>
+                            <p>$A = 95$ dan $B = 2016$</p>
+                            <p><strong>Langkah 2:</strong> Cari $a$ dan $b$ sehingga $a + b = 95$ dan $ab = 2016$</p>
+                            <p>Persamaan kuadrat: $t^2 - 95t + 2016 = 0$</p>
+                            <p><strong>Langkah 3:</strong> Faktorkan 2016</p>
+                            <p>$2016 = 2^5 \\times 3^2 \\times 7 = 32 \\times 63$</p>
+                            <p>Cek: $32 + 63 = 95$ ✓ dan $32 \\times 63 = 2016$ ✓</p>
+                            <p><strong>Langkah 4:</strong> Tentukan $a$ dan $b$</p>
+                            <p>Karena $a > b$, maka $a = 63$ dan $b = 32$</p>
+                            <p><strong>Langkah 5:</strong> Hitung $a - b$</p>
+                            <p>$a - b = 63 - 32 = 31$</p>
+                            <p class="font-semibold text-green-700">Jawaban: B. 31</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'B'
+            },
+            6: {
+                title: "Sistem Persamaan Eksponen",
+                theory: `
+                    <h3 class="text-xl font-semibold text-pink-700 mb-3">📖 Materi: Sistem Eksponen</h3>
+                    <div class="bg-pink-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Basis Sama:</strong> Jika $a^m = a^n$, maka $m = n$</li>
+                            <li><strong>Logaritma:</strong> $\\log_a b^c = c \\log_a b$</li>
+                            <li><strong>Substitusi:</strong> Misalkan $x+y+z = k$</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Diketahui $(x+y+z)^x=4,\\ (x+y+z)^y=2,\\ (x+y+z)^z=32$. Maka nilai $z-y-x=\\ldots$</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(6, 'A')" class="answer-btn bg-gray-200 hover:bg-pink-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 0</button>
+                            <button onclick="checkAnswer(6, 'B')" class="answer-btn bg-gray-200 hover:bg-pink-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 1</button>
+                            <button onclick="checkAnswer(6, 'C')" class="answer-btn bg-gray-200 hover:bg-pink-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 2</button>
+                            <button onclick="checkAnswer(6, 'D')" class="answer-btn bg-gray-200 hover:bg-pink-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 3</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Langkah 1:</strong> Misalkan $x+y+z = k$</p>
+                            <p>Diketahui: $k^x = 4$, $k^y = 2$, $k^z = 32$</p>
+                            <p><strong>Langkah 2:</strong> Kalikan ketiga persamaan</p>
+                            <p>$k^x \\cdot k^y \\cdot k^z = 4 \\cdot 2 \\cdot 32$</p>
+                            <p>$k^{x+y+z} = 256$</p>
+                            <p><strong>Langkah 3:</strong> Substitusi $x+y+z = k$</p>
+                            <p>$k^k = 256$</p>
+                            <p>Karena $256 = 4^4$, maka $k = 4$</p>
+                            <p><strong>Langkah 4:</strong> Cari nilai $x$, $y$, dan $z$</p>
+                            <p>Dari $k^x = 4$ dan $k = 4$: $4^x = 4$, maka $x = 1$</p>
+                            <p>Dari $k^y = 2$ dan $k = 4$: $4^y = 2 = 4^{1/2}$, maka $y = \\frac{1}{2}$</p>
+                            <p>Dari $k^z = 32$ dan $k = 4$: $4^z = 32 = 4^{5/2}$, maka $z = \\frac{5}{2}$</p>
+                            <p><strong>Langkah 5:</strong> Verifikasi</p>
+                            <p>$x + y + z = 1 + \\frac{1}{2} + \\frac{5}{2} = 1 + 3 = 4 = k$ ✓</p>
+                            <p><strong>Langkah 6:</strong> Hitung $z - y - x$</p>
+                            <p>$z - y - x = \\frac{5}{2} - \\frac{1}{2} - 1 = \\frac{4}{2} - 1 = 2 - 1 = 1$</p>
+                            <p class="font-semibold text-green-700">Jawaban: B. 1</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'B'
+            },
+            7: {
+                title: "Persamaan Eksponen Kompleks",
+                theory: `
+                    <h3 class="text-xl font-semibold text-teal-700 mb-3">📖 Materi: Persamaan Eksponen</h3>
+                    <div class="bg-teal-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold mb-2">Konsep Dasar:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Substitusi:</strong> Gunakan variabel baru untuk menyederhanakan</li>
+                            <li><strong>Sistem Persamaan:</strong> Dari dua persamaan, cari dua variabel</li>
+                            <li><strong>Eliminasi:</strong> Hilangkan satu variabel untuk mencari yang lain</li>
+                        </ul>
+                    </div>
+                `,
+                problem: `
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p class="mb-2">Diketahui $a$ dan $b$ bilangan real dengan $a>0$ dan $b>0$. Jika $ab=a^{2a}$ dan $a\\,b^{-1}=a^{a-4}$, maka nilai $a+b$ adalah …</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
+                            <button onclick="checkAnswer(7, 'A')" class="answer-btn bg-gray-200 hover:bg-teal-200 p-3 sm:p-2 rounded text-sm sm:text-base">A. 7</button>
+                            <button onclick="checkAnswer(7, 'B')" class="answer-btn bg-gray-200 hover:bg-teal-200 p-3 sm:p-2 rounded text-sm sm:text-base">B. 8</button>
+                            <button onclick="checkAnswer(7, 'C')" class="answer-btn bg-gray-200 hover:bg-teal-200 p-3 sm:p-2 rounded text-sm sm:text-base">C. 9</button>
+                            <button onclick="checkAnswer(7, 'D')" class="answer-btn bg-gray-200 hover:bg-teal-200 p-3 sm:p-2 rounded text-sm sm:text-base">D. 10</button>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-700 mb-2">✅ Penyelesaian:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Diketahui:</strong> $ab = a^{2a}$ dan $\\frac{a}{b} = a^{a-4}$</p>
+                            <p><strong>Langkah 1:</strong> Dari persamaan kedua</p>
+                            <p>$\\frac{a}{b} = a^{a-4}$, sehingga $b = \\frac{a}{a^{a-4}} = a^{1-(a-4)} = a^{5-a}$</p>
+                            <p><strong>Langkah 2:</strong> Substitusi ke persamaan pertama</p>
+                            <p>$ab = a^{2a}$</p>
+                            <p>$a \\cdot a^{5-a} = a^{2a}$</p>
+                            <p>$a^{1+(5-a)} = a^{2a}$</p>
+                            <p>$a^{6-a} = a^{2a}$</p>
+                            <p><strong>Langkah 3:</strong> Karena $a > 0$ dan $a ≠ 1$</p>
+                            <p>$6 - a = 2a$</p>
+                            <p>$6 = 3a$</p>
+                            <p>$a = 2$</p>
+                            <p><strong>Langkah 4:</strong> Cari nilai $b$</p>
+                            <p>$b = a^{5-a} = 2^{5-2} = 2^3 = 8$</p>
+                            <p><strong>Langkah 5:</strong> Verifikasi</p>
+                            <p>$ab = 2 \\times 8 = 16$ dan $a^{2a} = 2^{2 \\times 2} = 2^4 = 16$ ✓</p>
+                            <p>$\\frac{a}{b} = \\frac{2}{8} = \\frac{1}{4}$ dan $a^{a-4} = 2^{2-4} = 2^{-2} = \\frac{1}{4}$ ✓</p>
+                            <p><strong>Hasil:</strong> $a + b = 2 + 8 = 10$</p>
+                            <p class="font-semibold text-green-700">Jawaban: D. 10</p>
+                        </div>
+                    </div>
+                `,
+                correctAnswer: 'D'
+            },
+
+        };
+
+        let currentProblem = null;
+        let showingSolution = false;
+
+        function showProblem(num) {
+            currentProblem = num;
+            showingSolution = false;
+            const problem = problems[num];
+            
+            // Reset button colors
+            document.querySelectorAll('.problem-btn').forEach(btn => {
+                btn.className = btn.className.replace(/bg-\w+-600/, 'bg-gray-400');
+            });
+            
+            // Highlight selected button
+            event.target.className = event.target.className.replace('bg-gray-400', `bg-${getColor(num)}-600`);
+            
+            document.getElementById('content').innerHTML = `
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6">${problem.title}</h2>
+                    
+                    ${problem.theory}
+                    
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-700 mb-3">📝 Soal ${num}</h3>
+                    ${problem.problem}
+                    
+                    <div id="solution-area"></div>
+                    
+                    <div class="mt-4 sm:mt-6 text-center">
+                        <button onclick="showSolution()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 sm:py-2 px-6 sm:px-6 rounded-lg transition-colors text-sm sm:text-base w-full sm:w-auto">
+                            💡 Lihat Penyelesaian
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Re-render MathJax
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function getColor(num) {
+            const colors = ['blue', 'green', 'purple', 'red', 'yellow', 'pink', 'teal', 'orange'];
+            return colors[num - 1];
+        }
+
+        function checkAnswer(problemNum, answer) {
+            const problem = problems[problemNum];
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-green-500', 'bg-red-500', 'text-white');
+                btn.classList.add('bg-gray-200');
+            });
+            
+            // Color the clicked button
+            event.target.classList.remove('bg-gray-200');
+            if (answer === problem.correctAnswer) {
+                event.target.classList.add('bg-green-500', 'text-white');
+                showFeedback('✅ Benar! Jawaban Anda tepat.', 'success');
+            } else {
+                event.target.classList.add('bg-red-500', 'text-white');
+                showFeedback(`❌ Salah. Jawaban yang benar adalah ${problem.correctAnswer}.`, 'error');
+            }
+            
+            // Show correct answer
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(problem.correctAnswer + '.')) {
+                    btn.classList.remove('bg-gray-200');
+                    btn.classList.add('bg-green-500', 'text-white');
+                }
+            });
+        }
+
+        function showSolution() {
+            if (!currentProblem) return;
+            
+            const problem = problems[currentProblem];
+            document.getElementById('solution-area').innerHTML = `
+                <div class="mt-4 sm:mt-6">
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-700 mb-3">🔍 Penyelesaian Lengkap</h3>
+                    ${problem.solution}
+
+                </div>
+            `;
+            
+            showingSolution = true;
+            
+            // Re-render MathJax
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+
+
+        function showFeedback(message, type) {
+            const existingFeedback = document.getElementById('feedback');
+            if (existingFeedback) {
+                existingFeedback.remove();
+            }
+            
+            const feedback = document.createElement('div');
+            feedback.id = 'feedback';
+            feedback.className = `mt-4 p-3 rounded-lg ${type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+            feedback.textContent = message;
+            
+            document.getElementById('solution-area').appendChild(feedback);
+            
+            setTimeout(() => {
+                if (feedback.parentNode) {
+                    feedback.remove();
+                }
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9777c317e5b6fd35',t:'MTc1NjU5MzMzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
